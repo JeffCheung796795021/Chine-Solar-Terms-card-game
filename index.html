@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>二十四节气卡片游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 标题区域 -->
+        <header class="game-header">
+            <h1>🌿 二十四节气卡片游戏 🌿</h1>
+            <p class="subtitle">选择节气卡，拉开距离得高分！</p>
+        </header>
+
+        <!-- 游戏信息面板 -->
+        <div class="info-panel">
+            <div class="info-item">
+                <span class="info-label">第</span>
+                <span class="info-value" id="round-display">1</span>
+                <span class="info-label">/ 8 轮</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">当前分数：</span>
+                <span class="info-value" id="score-display">0</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">随机日期：</span>
+                <span class="info-value date-value" id="random-date-display">??-??</span>
+            </div>
+        </div>
+
+        <!-- 电脑区域 -->
+        <div class="computer-area">
+            <div class="area-label">🖥️ 电脑抽中的日期</div>
+            <div class="date-card" id="computer-date">
+                <span class="date-month" id="comp-month">--</span>
+                <span class="date-day" id="comp-day">--</span>
+            </div>
+        </div>
+
+        <!-- 玩家手牌区域 -->
+        <div class="player-area">
+            <div class="area-label">🃏 你的手牌（点击选择）</div>
+            <div class="hand-container" id="hand-container">
+                <!-- 手牌由JS动态生成 -->
+            </div>
+        </div>
+
+        <!-- 操作按钮区域 -->
+        <div class="action-area">
+            <button class="btn btn-confirm" id="confirm-btn" disabled onclick="playCard()">确定打出</button>
+            <button class="btn btn-new-game" id="new-round-btn" onclick="startNewRound()" style="display:none;">开始新轮</button>
+        </div>
+
+        <!-- 结果展示区域 -->
+        <div class="result-area" id="result-area" style="display:none;">
+            <div class="result-card" id="result-card">
+                <div class="result-title" id="result-title"></div>
+                <div class="result-details" id="result-details"></div>
+            </div>
+        </div>
+
+        <!-- 游戏结束弹窗 -->
+        <div class="modal-overlay" id="modal-overlay" style="display:none;">
+            <div class="modal-content">
+                <h2 id="modal-title"></h2>
+                <div id="modal-body"></div>
+                <button class="btn btn-new-game" onclick="startNewGame()">开启下一轮</button>
+            </div>
+        </div>
+
+        <!-- 规则说明 -->
+        <div class="rules-toggle" onclick="toggleRules()">
+            <span id="rules-text">📖 查看规则</span>
+        </div>
+        <div class="rules-panel" id="rules-panel" style="display:none;">
+            <h3>🎮 游戏规则</h3>
+            <ul>
+                <li>电脑会随机抽取2026年内的一个日期</li>
+                <li>你手上有8张节气卡片</li>
+                <li>点击选择一张节气卡，然后点击"确定打出"</li>
+                <li>节气日期与随机日期相差越<strong style="color:#e74c3c;">少</strong>，得分越<strong style="color:#27ae60;">低</strong>！</li>
+                <li>每轮得分 = 20 - |节气日期 - 随机日期|（天）</li>
+                <li>8轮结束后，总分 ≥ 360 则输掉游戏</li>
+                <li>策略：尽量打与随机日期相差远的节气卡！</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+/* ========== 全局样式 ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+}
+
+.game-container {
+    max-width: 900px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* ========== 标题区域 ========== */
+.game-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.game-header h1 {
+    font-size: 2.5em;
+    color: #2c3e50;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle {
+    color: #7f8c8d;
+    font-size: 1.1em;
+    margin-top: 5px;
+}
+
+/* ========== 信息面板 ========== */
+.info-panel {
+    display: flex;
+    justify-content: space-around;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.info-label {
+    color: #6c757d;
+    font-size: 1em;
+}
+
+.info-value {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.date-value {
+    color: #e74c3c;
+}
+
+/* ========== 电脑区域 ========== */
+.computer-area {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.area-label {
+    font-size: 1.2em;
+    color: #495057;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.date-card {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+    color: white;
+    padding: 20px 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(238, 90, 36, 0.4);
+}
+
+.date-month {
+    font-size: 2em;
+    font-weight: bold;
+}
+
+.date-day {
+    font-size: 3em;
+    font-weight: bold;
+}
+
+/* ========== 玩家手牌区域 ========== */
+.player-area {
+    margin-bottom: 30px;
+}
+
+.hand-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    min-height: 200px;
+}
+
+/* ========== 节气卡片样式 ========== */
+.card {
+    width: 90px;
+    height: 130px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border: 3px solid #dee2e6;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    user-select: none;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+.card.selected {
+    border-color: #3498db;
+    background: linear-gradient(135deg, #d6eaf8 0%, #aed6f1 100%);
+    transform: translateY(-15px);
+    box-shadow: 0 15px 30px rgba(52, 152, 219, 0.4);
+}
+
+.card-name {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.card-date {
+    font-size: 0.9em;
+    color: #7f8c8d;
+}
+
+/* ========== 操作按钮区域 ========== */
+.action-area {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 15px 40px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    margin: 0 10px;
+}
+
+.btn-confirm {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: white;
+    box-shadow: 0 6px 15px rgba(52, 152, 219, 0.4);
+}
+
+.btn-confirm:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(52, 152, 219, 0.6);
+}
+
+.btn-confirm:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-new-game {
+    background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+    color: white;
+    box-shadow: 0 6px 15px rgba(39, 174, 96, 0.4);
+}
+
+.btn-new-game:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(39, 174, 96, 0.6);
+}
+
+/* ========== 结果展示区域 ========== */
+.result-area {
+    margin-bottom: 20px;
+}
+
+.result-card {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.result-title {
+    font-size: 1.8em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.result-details {
+    font-size: 1.1em;
+    color: #495057;
+    line-height: 1.6;
+}
+
+/* ========== 弹窗样式 ========== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+#modal-body {
+    font-size: 1.2em;
+    color: #495057;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* ========== 规则面板 ========== */
+.rules-toggle {
+    text-align: center;
+    cursor: pointer;
+    color: #3498db;
+    font-size: 1em;
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 8px;
+    transition: background 0.3s ease;
+}
+
+.rules-toggle:hover {
+    background: rgba(52, 152, 219, 0.1);
+}
+
+.rules-panel {
+    background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.rules-panel h3 {
+    color: #856404;
+    margin-bottom: 10px;
+}
+
+.rules-panel ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.rules-panel li {
+    color: #856404;
+    padding: 5px 0;
+    line-height: 1.6;
+}
+
+/* ========== 响应式设计 ========== */
+@media (max-width: 768px) {
+    .game-container {
+        padding: 20px;
+    }
+
+    .game-header h1 {
+        font-size: 1.8em;
+    }
+
+    .hand-container {
+        gap: 10px;
+    }
+
+    .card {
+        width: 75px;
+        height: 110px;
+    }
+
+    .card-name {
+        font-size: 1.1em;
+    }
+
+    .card-date {
+        font-size: 0.8em;
+    }
+
+    .info-panel {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn {
+        padding: 12px 30px;
+        font-size: 1em;
+    }
+}
+
+/* ========== 动画效果 ========== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.result-title {
+    animation: pulse 1s ease infinite;
+}
